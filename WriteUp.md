@@ -14,6 +14,14 @@
   [![TryHackME](https://img.shields.io/badge/OS-Linux-orange?style=for-the-badge)](#)
 
 </div>  
+
+# Índice  
+## · Reconocimiento  
+## · Explotación  
+## · Identificación de servicios  
+## · Investigación sobre direcciones bitcoin  
+
+## Reconocimiento
 Como siempre digo, si no lanzas nmap no eres hacker: 
 
 ![imágenes](Images/1.png)
@@ -53,11 +61,13 @@ Esto hace que wpscan ignore errores de certificado (certificados autofirmados, c
 
 ![imágenes](Images/3.png)
 
+## Explotación  
+
 Como se puede apreciar, la version del wordpress es la 1.9.5. El siguiente paso será buscar una vulnerabilidad para esta versión de wordpress:
 
 ![imágenes](Images/4.png)
 
-Como podemos ver tenemos la web de CVE details, que indica CVE's para la versión 1.9.5, pero me pareció más interesanta que en la búsqueda se repite mucho un exploit para una vulnerabilidad en específico para wordpress, asi que decidí entrar en ese enlace de github:
+Como podemos ver tenemos la web de CVE details, que indica CVE's para la versión 1.9.5, pero me pareció más interesante que en la búsqueda se repite mucho un exploit para una vulnerabilidad en específico para wordpress, asi que decidí entrar en ese enlace de github:
 
 ![imágenes](Images/5.png)
 
@@ -65,11 +75,13 @@ El repositorio nos indica que este exploit permite la ejecución de código remo
 
 ![imágenes](Images/6.png)
 
-Como recomendación, cuando se os abran este tipo de shell, usad bash para abrir otra shell, a parte de que estéticamente se hace más cómodo (por lo menos a mí) también nos permite tabular y usar herramientas con vim sin problemas:
+Como recomendación, cuando se os abran este tipo de shell, usad bash para abrir otra shell, ya que esta actuará como una terminal real.
 
 ![imágenes](Images/7.png)
 
 ![imágenes](Images/8.png)
+
+## Identificación de servicios
 
 Para buscar los procesos que nos pide la room, vamos a utilizar el siguiente comando:
 
@@ -89,7 +101,9 @@ También nos revela que este servicio se esta ejecutando en /lib/NetworkManager.
 
 ![imágenes](Images/12.png)
 
-Si observamos la imagen, tenemos una dirección de bitcoin, vamos a usar cyberchief para decodificarlos (he usado la varita del cyberchef):
+##  Investigación sobre direcciones bitcoin  
+
+Si observamos la imagen, tenemos una dirección de bitcoin, vamos a usar cyberchief para decodificarla (he usado la varita del cyberchef):
 
 ![imágenes](Images/13.png)
 
@@ -108,6 +122,14 @@ Y si buscamos alguna de esas direcciones de bitcoin encontramos el siguiente arc
 Y encontramos un nombre: Ivan Gennadievich Kondratiev, del cual encontramos la siguiente noticia:
 
 ![imágenes](Images/18.png)
+
+Y como esta encontramos bastantes más que nos dejan claro que este hombre fue colaborador de la famosa página LockBit.
+
+**¿Qué es LockBit?**
+LockBit es una web de tráfico de ransomware (software malicioso que cifra datos y exige un rescate) que también funciona como Ransomware-as-a-Service (RaaS): sus desarrolladores proveen la herramienta e infraestructura y terceros (“afiliados”) la usan para atacar víctimas, repartiendo luego el botín. Es uno de los grupos de ransomware más grandes de los últimos años.
+
+Infectan redes (phishing, explotación de vulnerabilidades, RDP expuesto, etc.), obtienen privilegios y despliegan el cifrador, cifran archivos y suelen usar la táctica de doble extorsión: además de pedir el descifrado, amenazan con filtrar o vender los datos robados si no pagan, al ser RaaS, las técnicas varían según el afiliado (distintos TTPs), lo que complica la detección uniforme.
+
 
 # DISCLAIMER
 
