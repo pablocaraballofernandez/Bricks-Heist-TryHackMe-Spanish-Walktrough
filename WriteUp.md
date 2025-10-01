@@ -26,6 +26,27 @@ Como siempre digo, si no lanzas nmap no eres hacker:
 
 ![imágenes](Images/1.png)
 
+**¿Por qué este comando de nmap?**
+
+**-A:** Activa el escaneo agresivo, que incluye:
+
+Detección del sistema operativo (-O).
+Detección de versiones de servicios (-sV).
+Ejecución de scripts NSE predeterminados (-sC).
+Traceroute (--traceroute).
+
+**-T4:** Plantilla de temporización "agresiva":
+
+Acelera el escaneo usando tiempos de espera más cortos.
+Va del T0 (más lento/sigiloso) al T5 (más rápido/ruidoso).
+T4 es rápido pero aún confiable para la mayoría de redes.
+
+ **-p-:** Escanea todos los puertos TCP (1-65535):
+
+Sin esta opción, nmap solo escanearía los 1000 puertos más comunes.
+Con -p- examina el rango completo de puertos.
+
+
 Añadimos a /etc/hosts la dirección ip de la room:
 
 ![imágenes](Images/host.png)
